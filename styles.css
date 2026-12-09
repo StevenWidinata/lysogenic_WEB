@@ -662,7 +662,6 @@ main, .footer, .nav { position: relative; z-index: 1; }
 .sp-infected { --s: 96px; right: 1%; margin-top: 110px; }
 .sp-neutro { --s: 136px; right: 44%; margin-top: 40px; }
 .sp-dna { --s: 150px; left: 42%; margin-top: 560px; }
-.sp-organs { --s: 132px; right: calc(var(--gutter) + 34%); top: -36px; }
 .sp-germ-b { --s: 140px; right: 5%; top: 100px; }
 .sp-rbc-b { --s: 96px; right: 22%; top: 48px; }
 .sp-germ-c { --s: 80px; left: 46%; top: 60px; }
@@ -709,7 +708,7 @@ main, .footer, .nav { position: relative; z-index: 1; }
 
 @media (max-width: 900px) {
   .rail { display: none; }
-  .sp-neutro, .sp-dna, .sp-infected, .sp-germ-c, .sp-organs { display: none; }
+  .sp-neutro, .sp-dna, .sp-infected, .sp-germ-c { display: none; }
   .sp-germ { --s: 84px; top: 64px; }
   .sp-rbc-a { --s: 60px; top: auto; bottom: 30%; }
   .sp-antibody { --s: 64px; left: auto; right: 4%; }
@@ -718,4 +717,28 @@ main, .footer, .nav { position: relative; z-index: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn, .seg, .nav-cta { transition: none; }
+}
+
+/* ---------- organs: the pinned row must fit the window height ---------- */
+@media (min-width: 901px) {
+  .organs-pin {
+    height: 100svh; min-height: 0;
+    padding: 88px 0 24px;
+    gap: clamp(16px, 3.5vh, 36px);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .organs .section-title { font-size: clamp(36px, min(6.4vw, 8.6vh), 96px); }
+  .organs-head p { font-size: clamp(14px, 2.1vh, 17px); }
+  .track-wrap { align-items: flex-start; }
+  .organ { width: clamp(250px, 24vw, 340px); }
+  .organ.is-hub { width: clamp(270px, 28vw, 400px); }
+  .organ-inner { padding: clamp(12px, 2vh, 20px) 20px clamp(14px, 2.4vh, 24px); gap: clamp(10px, 2vh, 20px); }
+  /* the slide gives up height first; the words never do */
+  .slide { width: min(100%, max(110px, calc(100svh - 430px))); justify-self: center; }
+  .organ h3 { font-size: clamp(24px, 3.6vh, 32px); }
+}
+/* reduced motion on desktop: no pinning, so let the row scroll sideways by hand */
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  .organs-pin { height: auto; }
+  .track-wrap { overflow-x: auto; padding-bottom: 12px; scrollbar-width: thin; }
 }
