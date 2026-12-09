@@ -325,16 +325,25 @@ const ORGANS = [
       // letters swell like cells as the cursor passes over them
       if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
         const chars = word.chars;
-        let mx = -9999, my = -9999, raf = 0;
+        const wm = $(".wordmark");
+        let mx = -9999, my = -9999, raf = 0, centers = null;
+        // letter centres relative to the wordmark, measured once (and again on resize) so moving the mouse never forces layout
+        const measure = () => {
+          // offsets ignore transforms, so the entrance animation can't skew the measurement
+          centers = chars.map((c) => [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + c.offsetHeight / 2]);
+        };
+        window.addEventListener("resize", () => { centers = null; });
         window.addEventListener("pointermove", (e) => {
           mx = e.clientX; my = e.clientY;
           if (!raf) raf = requestAnimationFrame(swell);
         }, { passive: true });
         const swell = () => {
           raf = 0;
-          for (const c of chars) {
-            const r = c.getBoundingClientRect();
-            const d = Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my);
+          if (!centers) measure();
+          const base = wm.getBoundingClientRect();
+          for (let i = 0; i < chars.length; i++) {
+            const c = chars[i];
+            const d = Math.hypot(base.left + centers[i][0] - mx, base.top + centers[i][1] - my);
             const k = Math.max(0, 1 - d / 260);
             c.style.fontVariationSettings = `"opsz" 144, "SOFT" 100, "WONK" 1, "wght" ${Math.round(650 + k * 150)}`;
             c.style.color = k > 0.55 ? "var(--mint)" : "";
@@ -352,7 +361,8 @@ const ORGANS = [
     });
 
     // the intro paragraph is read at scroll pace
-    const rt = new SplitText(".reveal-text", { type: "words", wordsClass: "word", aria: "auto" });
+    // aria "none": words stay as plain text, since aria-label is not allowed on a <p>
+    const rt = new SplitText(".reveal-text", { type: "words", wordsClass: "word", aria: "none" });
     if (!reduce) {
       gsap.to(rt.words, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ".reveal-text", start: "top 80%", end: "bottom 45%", scrub: true } });
     } else {

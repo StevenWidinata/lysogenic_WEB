@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Source for og.png (the link-preview image). Render with: python tools/render_og.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { width: 1200px; height: 630px; overflow: hidden; }
+  .card { position: relative; z-index: 1; width: 1200px; height: 630px; padding: 56px 64px; display: grid; grid-template-rows: auto 1fr auto; }
+  .card > div:nth-child(2) { align-self: end; padding-bottom: 36px; }
+  .card .wordmark { font-size: 196px; }
+  .card .lede { font-size: 30px; max-width: 30ch; margin-top: 4px; color: var(--cream-2); }
+  .top, .bottom { display: flex; justify-content: space-between; align-items: center; font: 400 20px/1 var(--f-mono); color: var(--cream-3); }
+  .bottom b { color: var(--mint); font-weight: 500; }
+  .viewfinder { inset: 24px; }
+</style>
+</head>
+<body>
+<canvas id="field"></canvas>
+<div class="viewfinder"><i></i><i></i><i></i><i></i></div>
+<div class="card">
+  <div class="top"><span>Sample: host blood, ×400</span><span class="scalebar"><i></i><span>10 µm</span></span></div>
+  <div>
+    <h1 class="wordmark">Lysogenic</h1>
+    <p class="lede">You are a germ. The body doesn't know you're there yet.</p>
+  </div>
+  <div class="bottom"><span>A 3D adventure inside a living body</span><b>lysogenic.vercel.app</b></div>
+</div>
+<script src="../js/field.js"></script>
+</body>
+</html>
