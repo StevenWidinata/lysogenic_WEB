@@ -22,23 +22,12 @@ window.LysoFun = (function () {
   function specimenSVG(type) {
     const id = "sp" + uid++;
     switch (type) {
-      case "germ":
-        return `<svg viewBox="-64 -64 128 128">
-          <defs>
-            <radialGradient id="${id}b" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fffdf7"/><stop offset=".45" stop-color="#f3ebdd"/><stop offset="1" stop-color="#bba890"/></radialGradient>
-            <radialGradient id="${id}t" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#e6fff5"/><stop offset=".5" stop-color="#8cf2c7"/><stop offset="1" stop-color="#2f9c74"/></radialGradient>
-          </defs>
-          <g stroke="#d8c8b2" stroke-width="5" stroke-linecap="round" fill="none">
-            <path d="M-14 26q-8 14-20 18"/><path d="M14 26q8 14 20 18"/>
-            <path d="M0-30v-14"/><path d="M-26 -15l-12 -7"/><path d="M26 -15l12 -7"/>
-          </g>
-          <circle cx="0" cy="-48" r="9" fill="url(#${id}t)"/><circle cx="-42" cy="-24" r="9" fill="url(#${id}t)"/><circle cx="42" cy="-24" r="9" fill="url(#${id}t)"/>
-          <path d="M0-32 27.7-16v32L0 32-27.7 16v-32Z" fill="url(#${id}b)" stroke="rgba(60,20,40,.28)" stroke-width="2" stroke-linejoin="round"/>
-          <ellipse cx="-11" cy="-17" rx="8" ry="4.5" fill="#fff" opacity=".7" transform="rotate(-30 -11 -17)"/>
-          <ellipse cx="-9" cy="2" rx="4.6" ry="6.2" fill="#1a0a14"/><ellipse cx="9" cy="2" rx="4.6" ry="6.2" fill="#1a0a14"/>
-          <circle cx="-7.6" cy="-0.6" r="1.6" fill="#fff"/><circle cx="10.4" cy="-0.6" r="1.6" fill="#fff"/>
-          <ellipse cx="-17" cy="12" rx="4.5" ry="2.6" fill="#ff8a8a" opacity=".45"/><ellipse cx="17" cy="12" rx="4.5" ry="2.6" fill="#ff8a8a" opacity=".45"/>
-        </svg>`;
+      case "germ": {
+        // the germ specimens are Lyso, in a random mood
+        if (!window.Lyso) return "";
+        const moods = ["happy", "sneaky", "determined", "happy", "scared"];
+        return `<svg viewBox="${Lyso.VIEW.tuck}">${Lyso.svg({ R: 50, mode: "tuck", mood: moods[uid++ % moods.length] })}</svg>`;
+      }
       case "rbc":
         return `<svg viewBox="-60 -60 120 120">
           <defs>
@@ -109,7 +98,7 @@ window.LysoFun = (function () {
       el.innerHTML = `<span class="sp-pop"><span class="sp-shadow"></span><span class="sp-float">${specimenSVG(el.dataset.type)}</span></span>`;
     });
     const railGerm = $("#rail-germ");
-    if (railGerm) railGerm.innerHTML = specimenSVG("germ");
+    if (railGerm && window.Lyso) railGerm.innerHTML = `<svg viewBox="${Lyso.VIEW.tuck}">${Lyso.svg({ R: 50, mode: "tuck", mood: "determined", retract: true })}</svg>`;
   }
 
   /* ---------- smooth scrolling ---------- */
@@ -124,7 +113,7 @@ window.LysoFun = (function () {
   /* ---------- jelly buttons ---------- */
   function jelly() {
     if (typeof window.gsap === "undefined") return;
-    const targets = $$(".btn:not(.btn-soon), .nav-cta, .seg");
+    const targets = $$(".btn:not(.btn-soon), .nav-cta, .seg, .mood");
     targets.forEach((el) => {
       const squash = () => !reduce && gsap.to(el, { scaleX: 1.08, scaleY: 0.9, duration: 0.12, ease: "power2.out", overwrite: "auto" });
       const release = () => !reduce && gsap.to(el, { scaleX: 1, scaleY: 1, duration: 0.8, ease: "elastic.out(1.1, 0.32)", overwrite: "auto" });
@@ -144,7 +133,7 @@ window.LysoFun = (function () {
   /* ---------- 3D tilt with a light sheen ---------- */
   function tilt() {
     if (!hover || reduce || typeof window.gsap === "undefined") return;
-    $$(".mech-visual, .organ-inner, .hud-game").forEach((el) => {
+    $$(".mech-visual, .organ-inner, .hud-game, .meet-stage").forEach((el) => {
       el.classList.add("tilt");
       const max = el.classList.contains("hud-game") ? 10 : 9;
       const rx = gsap.quickTo(el, "rotationX", { duration: 0.6, ease: "power3.out" });
@@ -228,6 +217,18 @@ window.LysoFun = (function () {
         scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom 20%", scrub: 1.2 },
       });
       gsap.to(".lede, .actions", { y: -80, opacity: 0, ease: "none", scrollTrigger: { trigger: ".hero", start: "20% top", end: "75% top", scrub: 1 } });
+    }
+
+    // hero Lyso leaps up and away as you scroll on
+    if (!reduce && $(".hero-lyso")) {
+      gsap.to(".hero-lyso", { y: -220, rotation: 18, scale: 0.75, opacity: 0, ease: "power1.in", scrollTrigger: { trigger: ".hero", start: "top top", end: "75% top", scrub: 1 } });
+    }
+    // meet Lyso: the stage drops in on a bounce, the mood keys follow
+    if (!reduce && $(".meet")) {
+      gsap.from(".meet-stage", { y: 120, rotationX: 30, opacity: 0, transformPerspective: 1000, transformOrigin: "50% 100%", ease: "power2.out", scrollTrigger: { trigger: ".meet", start: "top 90%", end: "top 40%", scrub: 1 } });
+      gsap.set(".mood", { opacity: 0, y: 30, scale: 0.8 });
+      ScrollTrigger.create({ trigger: ".moods", start: "top 90%", once: true,
+        onEnter: () => gsap.to(".mood", { opacity: 1, y: 0, scale: 1, duration: 0.9, stagger: 0.06, ease: "elastic.out(1, 0.55)" }) });
     }
 
     // specimens: pop in, drift at their own depth, sway with scroll speed

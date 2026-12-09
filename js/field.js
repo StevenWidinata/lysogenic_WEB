@@ -376,42 +376,53 @@
     }
   }
 
-  function drawGerm() {
-    const x = germ.x, y = germ.y, s = 1;
-    ctx.save();
-    ctx.translate(x, y);
-    // trailing legs, flicking with speed
-    const sp = clamp(Math.hypot(germ.vx, germ.vy) / 300, 0, 1);
-    const back = germ.look + Math.PI;
-    ctx.strokeStyle = `rgba(${CREAM}, 0.85)`; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+  // a tiny Lyso: mint body with a plum outline, yellow tips, white eyes that look where it's going
+  const INK = "#24122e", SUN = "#ffd23f", LO = "#4fcf9d";
+  function lysoShape(look, legPhase, speed) {
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    // trailing legs
+    const back = look + Math.PI;
     for (let i = -1; i <= 1; i += 2) {
-      const a = back + i * (0.5 - sp * 0.25) + Math.sin(time * 9) * 0.08 * i;
+      const a = back + i * (0.5 - speed * 0.25) + Math.sin(legPhase) * 0.08 * i;
       ctx.beginPath();
       ctx.moveTo(Math.cos(back) * 7, Math.sin(back) * 7);
       ctx.quadraticCurveTo(Math.cos(a) * 14, Math.sin(a) * 14, Math.cos(a + i * 0.3) * 19, Math.sin(a + i * 0.3) * 19);
-      ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke();
+      ctx.strokeStyle = LO; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(Math.cos(a + i * 0.3) * 19, Math.sin(a + i * 0.3) * 19, 2.2, 0, TAU);
+      ctx.fillStyle = SUN; ctx.fill();
     }
-    // spikes with mint tips
+    // spikes
     for (let i = 0; i < 3; i++) {
-      const a = germ.look + (i - 1) * 0.75;
-      ctx.beginPath(); ctx.moveTo(Math.cos(a) * 9 * s, Math.sin(a) * 9 * s); ctx.lineTo(Math.cos(a) * 15 * s, Math.sin(a) * 15 * s); ctx.stroke();
-      ctx.beginPath(); ctx.arc(Math.cos(a) * 16.5 * s, Math.sin(a) * 16.5 * s, 2.6, 0, TAU);
-      ctx.fillStyle = `rgb(${MINT})`; ctx.fill();
+      const a = look + (i - 1) * 0.75;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * 9, Math.sin(a) * 9); ctx.lineTo(Math.cos(a) * 15, Math.sin(a) * 15);
+      ctx.strokeStyle = INK; ctx.lineWidth = 3.4; ctx.stroke();
+      ctx.strokeStyle = LO; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.beginPath(); ctx.arc(Math.cos(a) * 16.5, Math.sin(a) * 16.5, 2.8, 0, TAU);
+      ctx.fillStyle = SUN; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.stroke();
     }
     // capsid
     ctx.beginPath();
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * TAU + Math.PI / 6;
-      const px = Math.cos(a) * 10, py = Math.sin(a) * 10;
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      if (i === 0) ctx.moveTo(Math.cos(a) * 10.5, Math.sin(a) * 10.5); else ctx.lineTo(Math.cos(a) * 10.5, Math.sin(a) * 10.5);
     }
     ctx.closePath();
-    ctx.fillStyle = `rgb(${CREAM})`; ctx.fill();
-    // eyes look where it's going
-    const ex = Math.cos(germ.look) * 1.8, ey = Math.sin(germ.look) * 1.8;
-    ctx.fillStyle = "#1a0a14";
-    ctx.beginPath(); ctx.arc(-3.2 + ex, -1 + ey, 1.7, 0, TAU); ctx.fill();
-    ctx.beginPath(); ctx.arc(3.2 + ex, -1 + ey, 1.7, 0, TAU); ctx.fill();
+    ctx.fillStyle = `rgb(${MINT})`; ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke();
+    // eyes
+    const ex = Math.cos(look) * 1.1, ey = Math.sin(look) * 1.1;
+    for (const sx of [-3.4, 3.4]) {
+      ctx.beginPath(); ctx.ellipse(sx, -0.5, 2.6, 3.2, 0, 0, TAU);
+      ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 0.9; ctx.stroke();
+      ctx.beginPath(); ctx.arc(sx + ex, -0.5 + ey, 1.3, 0, TAU); ctx.fillStyle = INK; ctx.fill();
+    }
+  }
+
+  function drawGerm() {
+    ctx.save();
+    ctx.translate(germ.x, germ.y);
+    lysoShape(germ.look, time * 9, clamp(Math.hypot(germ.vx, germ.vy) / 300, 0, 1));
     ctx.restore();
   }
 
@@ -419,24 +430,9 @@
     for (const m of minis) {
       const a = Math.min(1, (m.life - m.t) / 0.6) * Math.min(1, m.t / 0.08);
       ctx.save();
-      ctx.translate(m.x, m.y); ctx.rotate(m.rot); ctx.scale(m.s, m.s);
+      ctx.translate(m.x, m.y); ctx.scale(m.s * 0.8, m.s * 0.8);
       ctx.globalAlpha = a;
-      ctx.strokeStyle = `rgb(${CREAM})`; ctx.lineWidth = 1.6; ctx.lineCap = "round";
-      for (let i = 0; i < 3; i++) {
-        const ang = (i / 3) * TAU - Math.PI / 2;
-        ctx.beginPath(); ctx.moveTo(Math.cos(ang) * 8, Math.sin(ang) * 8); ctx.lineTo(Math.cos(ang) * 13, Math.sin(ang) * 13); ctx.stroke();
-        ctx.beginPath(); ctx.arc(Math.cos(ang) * 14.5, Math.sin(ang) * 14.5, 2.6, 0, TAU);
-        ctx.fillStyle = `rgb(${MINT})`; ctx.fill();
-      }
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const ang = (i / 6) * TAU + Math.PI / 6;
-        if (i === 0) ctx.moveTo(Math.cos(ang) * 9, Math.sin(ang) * 9); else ctx.lineTo(Math.cos(ang) * 9, Math.sin(ang) * 9);
-      }
-      ctx.closePath(); ctx.fillStyle = `rgb(${CREAM})`; ctx.fill();
-      ctx.fillStyle = "#1a0a14";
-      ctx.beginPath(); ctx.arc(-3, -1, 1.5, 0, TAU); ctx.fill();
-      ctx.beginPath(); ctx.arc(3, -1, 1.5, 0, TAU); ctx.fill();
+      lysoShape(Math.atan2(m.vy, m.vx) + Math.sin(m.t * 6 + m.phase) * 0.3, m.t * 12, 0.6);
       ctx.restore();
     }
     ctx.globalAlpha = 1;

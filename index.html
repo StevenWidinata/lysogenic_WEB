@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://lysogenic.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The word Lysogenic over a microscope view of blood cells, some of them glowing mint where a small germ has infected them">
+<meta property="og:image:alt" content="Lyso, a mint germ with big eyes and yellow feet, next to the word Lysogenic over a microscope view of blood cells">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lysogenic: you are the germ">
 <meta name="twitter:description" content="A 3D exploration adventure inside a living body. Hide in cells or burst them, and spread from organ to organ.">
@@ -44,6 +44,7 @@
 <script src="/vendor/gsap-3.15.1/ScrollTrigger.min.js" defer></script>
 <script src="/vendor/gsap-3.15.1/SplitText.min.js" defer></script>
 <script src="/vendor/lenis-1.3.30/lenis.min.js" defer></script>
+<script src="/js/mascot.js" defer></script>
 <script src="/js/field.js" defer></script>
 <script src="/js/fun.js" defer></script>
 <script src="/js/main.js" defer></script>
@@ -58,16 +59,11 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Lysogenic, back to top">
-    <svg class="brand-mark" viewBox="-16 -16 32 32" aria-hidden="true">
-      <path d="M0-9.5 8.2-4.75v9.5L0 9.5-8.2 4.75v-9.5Z" />
-      <path d="M0-9.5V-14M8.2 4.75l3.9 2.25M-8.2 4.75-12.1 7" />
-      <circle cx="0" cy="-14.5" r="1.9" />
-      <circle cx="12.5" cy="7.25" r="1.9" />
-      <circle cx="-12.5" cy="7.25" r="1.9" />
-    </svg>
+    <svg class="brand-mark" viewBox="-74 -96 148 180" aria-hidden="true"><g class="lyso" transform="translate(0 0) rotate(0)"><g class="ly-legs-back"><path d="M -6 64 Q -15 67 -7 79" fill="none" stroke="#24122e" stroke-width="13.38" stroke-linecap="round"/><path d="M -6 64 Q -15 67 -7 79" fill="none" stroke="#2f9c74" stroke-width="6.38" stroke-linecap="round"/><ellipse cx="-9" cy="79" rx="6.8" ry="4.25" fill="#ffd23f" stroke="#24122e" stroke-width="2.98"/><path d="M 6 64 Q 15 67 7 79" fill="none" stroke="#24122e" stroke-width="13.38" stroke-linecap="round"/><path d="M 6 64 Q 15 67 7 79" fill="none" stroke="#2f9c74" stroke-width="6.38" stroke-linecap="round"/><ellipse cx="9" cy="79" rx="6.8" ry="4.25" fill="#ffd23f" stroke="#24122e" stroke-width="2.98"/></g><rect x="-9" y="39" width="18" height="22" rx="4" fill="#4fcf9d" stroke="#24122e" stroke-width="3.5"/><line x1="-7.25" y1="46.5" x2="7.25" y2="46.5" stroke="#24122e" stroke-width="2.45"/><line x1="-7.25" y1="54" x2="7.25" y2="54" stroke="#24122e" stroke-width="2.45"/><rect x="-18" y="59" width="36" height="9" rx="4.5" fill="#ffd23f" stroke="#24122e" stroke-width="3.5"/><g class="ly-spikes"><line x1="0" y1="-41" x2="0" y2="-71" stroke="#24122e" stroke-width="12" stroke-linecap="round"/><line x1="0" y1="-41" x2="0" y2="-71" stroke="#4fcf9d" stroke-width="5" stroke-linecap="round"/><g transform="translate(0 -71) rotate(0)"><circle r="8.5" fill="#ffd23f" stroke="#24122e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="-2.97" cy="-2.97" r="2.38" fill="#fff" opacity="0.8"/></g><line x1="-30.47" y1="-27.43" x2="-52.76" y2="-47.51" stroke="#24122e" stroke-width="12" stroke-linecap="round"/><line x1="-30.47" y1="-27.43" x2="-52.76" y2="-47.51" stroke="#4fcf9d" stroke-width="5" stroke-linecap="round"/><g transform="translate(-52.76 -47.51) rotate(-48)"><path d="M -1.02 -8.76 Q 0 -10.62 1.02 -8.76 L 8.33 4.51 Q 9.35 6.38 7.23 6.38 L -7.23 6.38 Q -9.35 6.38 -8.33 4.51 Z" fill="#ff6b5b" stroke="#24122e" stroke-width="3.5" stroke-linejoin="round"/></g><line x1="30.47" y1="-27.43" x2="52.76" y2="-47.51" stroke="#24122e" stroke-width="12" stroke-linecap="round"/><line x1="30.47" y1="-27.43" x2="52.76" y2="-47.51" stroke="#4fcf9d" stroke-width="5" stroke-linecap="round"/><g transform="translate(52.76 -47.51) rotate(48)"><path d="M -8.93 1.7 A 8.93 8.93 0 1 1 8.93 1.7 L 3.83 1.7 A 3.83 3.83 0 1 0 -3.82 1.7 Z" fill="#4cc3ff" stroke="#24122e" stroke-width="3.5" stroke-linejoin="round"/></g></g><path d="M -13.31 -38.08 Q 0 -45 13.31 -38.08 L 29.99 -29.42 Q 43.3 -22.5 43.3 -7.5 L 43.3 7.5 Q 43.3 22.5 29.99 29.42 L 13.31 38.08 Q 0 45 -13.31 38.08 L -29.99 29.42 Q -43.3 22.5 -43.3 7.5 L -43.3 -7.5 Q -43.3 -22.5 -29.99 -29.42 Z" fill="#8cf2c7" stroke="#24122e" stroke-width="4.02" stroke-linejoin="round"/><clipPath id="lybNav"><path d="M -13.31 -38.08 Q 0 -45 13.31 -38.08 L 29.99 -29.42 Q 43.3 -22.5 43.3 -7.5 L 43.3 7.5 Q 43.3 22.5 29.99 29.42 L 13.31 38.08 Q 0 45 -13.31 38.08 L -29.99 29.42 Q -43.3 22.5 -43.3 7.5 L -43.3 -7.5 Q -43.3 -22.5 -29.99 -29.42 Z"/></clipPath><g clip-path="url(#lybNav)"><path d="M -43.3 -22.5 L 0 -95 L 43.3 -22.5 L 12.5 -13 L -12.5 -13 Z" fill="#d2fbe9" opacity="0.75"/><path d="M 93.3 -22.5 L 43.3 22.5 L 0 95 L 5 27.5 Z" fill="#4fcf9d" opacity="0.55"/></g><path d="M -13.31 -38.08 Q 0 -45 13.31 -38.08 L 29.99 -29.42 Q 43.3 -22.5 43.3 -7.5 L 43.3 7.5 Q 43.3 22.5 29.99 29.42 L 13.31 38.08 Q 0 45 -13.31 38.08 L -29.99 29.42 Q -43.3 22.5 -43.3 7.5 L -43.3 -7.5 Q -43.3 -22.5 -29.99 -29.42 Z" fill="none" stroke="#24122e" stroke-width="4.02" stroke-linejoin="round"/><ellipse cx="-22.5" cy="-25" rx="6.5" ry="3.5" transform="rotate(-35 -22.5 -25)" fill="#fff" opacity="0.9"/><g class="ly-face"><g class="ly-eye"><ellipse cx="-15" cy="4" rx="10" ry="13" fill="#ffffff" stroke="#24122e" stroke-width="2.75"/><g class="ly-pupil" data-rx="4.5" data-ry="5.2"><circle cx="-15" cy="4" r="5.5" fill="#24122e"/><circle cx="-16.92" cy="1.8" r="1.92" fill="#fff"/></g></g><g class="ly-eye"><ellipse cx="15" cy="4" rx="10" ry="13" fill="#ffffff" stroke="#24122e" stroke-width="2.75"/><g class="ly-pupil" data-rx="4.5" data-ry="5.2"><circle cx="15" cy="4" r="5.5" fill="#24122e"/><circle cx="13.08" cy="1.8" r="1.92" fill="#fff"/></g></g><ellipse cx="-27.5" cy="18" rx="5.5" ry="3" fill="#ff8a7a" opacity="0.55"/><ellipse cx="27.5" cy="18" rx="5.5" ry="3" fill="#ff8a7a" opacity="0.55"/><path d="M -5 21.5 Q 0 27 5 21.5" fill="none" stroke="#24122e" stroke-width="2.75" stroke-linecap="round"/></g><g class="ly-legs-front"><path d="M -12 64 Q -23 67 -14 79" fill="none" stroke="#24122e" stroke-width="14.5" stroke-linecap="round"/><path d="M -12 64 Q -23 67 -14 79" fill="none" stroke="#4fcf9d" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="-16" cy="79" rx="8" ry="5" fill="#ffd23f" stroke="#24122e" stroke-width="2.98"/><path d="M 12 64 Q 23 67 14 79" fill="none" stroke="#24122e" stroke-width="14.5" stroke-linecap="round"/><path d="M 12 64 Q 23 67 14 79" fill="none" stroke="#4fcf9d" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="16" cy="79" rx="8" ry="5" fill="#ffd23f" stroke="#24122e" stroke-width="2.98"/></g></g></svg>
     <span>Lysogenic</span>
   </a>
   <nav aria-label="Main">
+    <a class="nav-link" href="#lyso">Meet Lyso</a>
     <a class="nav-link" href="#play">How it plays</a>
     <a class="nav-link" href="#body">The body</a>
     <a class="nav-cta" href="#download">Download</a>
@@ -77,6 +73,7 @@
 <nav class="rail" id="rail" aria-label="Page sections">
   <span class="rail-line" aria-hidden="true"><span class="rail-fill" id="rail-fill"></span></span>
   <a class="rail-node" href="#top" data-target="#top"><span class="rail-label">Top</span></a>
+  <a class="rail-node" href="#lyso" data-target="#lyso"><span class="rail-label">Meet Lyso</span></a>
   <a class="rail-node" href="#play" data-target="#play"><span class="rail-label">How it plays</span></a>
   <a class="rail-node" href="#body" data-target="#body"><span class="rail-label">The body</span></a>
   <a class="rail-node" href="#download" data-target="#download"><span class="rail-label">Download</span></a>
@@ -92,6 +89,12 @@
       <p><span class="k">Sample</span> <span class="v" data-scramble>Host blood, left arm</span></p>
       <p><span class="k">Lens</span> <span class="v" data-scramble>×400, live</span></p>
     </div>
+
+    <figure class="hero-lyso">
+      <span class="hero-lyso-shadow" aria-hidden="true"></span>
+      <svg id="hero-lyso" role="img" aria-label="Lyso, the germ you play, standing on its four legs"></svg>
+      <figcaption class="hero-lyso-tag">Lyso, the germ you play. Tap it</figcaption>
+    </figure>
 
     <div class="hero-copy">
       <h1 id="hero-title" class="wordmark">Lysogenic</h1>
@@ -115,6 +118,28 @@
     </div>
 
     <div class="scalebar hero-scale" aria-hidden="true"><i></i><span>10 µm</span></div>
+  </section>
+
+  <section class="meet" id="lyso" aria-labelledby="meet-title">
+    <div class="meet-stage-wrap">
+      <div class="meet-stage">
+        <span class="meet-shadow" aria-hidden="true"></span>
+        <button type="button" class="meet-hit" id="meet-hit" aria-label="Tap Lyso to change its mood"></button>
+        <svg id="meet-lyso" role="img" aria-label="Lyso looking happy"></svg>
+        <p class="scalebar meet-moment"><i></i><span id="meet-moment">Safe inside a cell</span></p>
+      </div>
+    </div>
+    <div class="meet-copy">
+      <h2 class="section-title" id="meet-title">Meet Lyso</h2>
+      <p>Lyso is the germ you play: a chunky little capsid that swims through blood, climbs up lung walls and swaps the spikes on its head to sneak into cells.</p>
+      <p>It never talks, so its eyes do the work. Each face matches a moment you'll hit every few seconds in the game.</p>
+      <div class="moods" id="moods" role="group" aria-label="Lyso's mood"></div>
+      <div class="poses" role="group" aria-label="Lyso's pose">
+        <button type="button" class="seg" data-pose="crawl" aria-pressed="true">Standing</button>
+        <button type="button" class="seg" data-pose="swim" aria-pressed="false">Swimming</button>
+        <button type="button" class="seg" data-pose="tuck" aria-pressed="false">Hiding</button>
+      </div>
+    </div>
   </section>
 
   <section class="play" id="play" aria-labelledby="play-title">
@@ -190,12 +215,7 @@
       <div class="mech-stage"><figure class="mech-visual learn-visual" aria-hidden="true">
         <svg id="learn-svg" viewBox="-200 -200 400 400">
           <g id="antibodies"></g>
-          <g id="germ">
-            <g id="spikes"></g>
-            <path class="germ-body" d="M0-34 29.4-17v34L0 34-29.4 17v-34Z" />
-            <circle class="germ-eye" cx="-9" cy="-2" r="4" />
-            <circle class="germ-eye" cx="9" cy="-2" r="4" />
-          </g>
+          <g id="germ"></g>
         </svg>
       </figure></div>
     </article>
@@ -252,7 +272,7 @@
 </main>
 
 <footer class="footer">
-  <p class="footer-brand">Lysogenic</p>
+  <p class="footer-brand"><svg class="brand-mark" viewBox="-74 -96 148 180" aria-hidden="true"><g class="lyso" transform="translate(0 0) rotate(0)"><g class="ly-legs-back"><path d="M -6 64 Q -15 67 -7 79" fill="none" stroke="#24122e" stroke-width="13.38" stroke-linecap="round"/><path d="M -6 64 Q -15 67 -7 79" fill="none" stroke="#2f9c74" stroke-width="6.38" stroke-linecap="round"/><ellipse cx="-9" cy="79" rx="6.8" ry="4.25" fill="#ffd23f" stroke="#24122e" stroke-width="2.98"/><path d="M 6 64 Q 15 67 7 79" fill="none" stroke="#24122e" stroke-width="13.38" stroke-linecap="round"/><path d="M 6 64 Q 15 67 7 79" fill="none" stroke="#2f9c74" stroke-width="6.38" stroke-linecap="round"/><ellipse cx="9" cy="79" rx="6.8" ry="4.25" fill="#ffd23f" stroke="#24122e" stroke-width="2.98"/></g><rect x="-9" y="39" width="18" height="22" rx="4" fill="#4fcf9d" stroke="#24122e" stroke-width="3.5"/><line x1="-7.25" y1="46.5" x2="7.25" y2="46.5" stroke="#24122e" stroke-width="2.45"/><line x1="-7.25" y1="54" x2="7.25" y2="54" stroke="#24122e" stroke-width="2.45"/><rect x="-18" y="59" width="36" height="9" rx="4.5" fill="#ffd23f" stroke="#24122e" stroke-width="3.5"/><g class="ly-spikes"><line x1="0" y1="-41" x2="0" y2="-71" stroke="#24122e" stroke-width="12" stroke-linecap="round"/><line x1="0" y1="-41" x2="0" y2="-71" stroke="#4fcf9d" stroke-width="5" stroke-linecap="round"/><g transform="translate(0 -71) rotate(0)"><circle r="8.5" fill="#ffd23f" stroke="#24122e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="-2.97" cy="-2.97" r="2.38" fill="#fff" opacity="0.8"/></g><line x1="-30.47" y1="-27.43" x2="-52.76" y2="-47.51" stroke="#24122e" stroke-width="12" stroke-linecap="round"/><line x1="-30.47" y1="-27.43" x2="-52.76" y2="-47.51" stroke="#4fcf9d" stroke-width="5" stroke-linecap="round"/><g transform="translate(-52.76 -47.51) rotate(-48)"><path d="M -1.02 -8.76 Q 0 -10.62 1.02 -8.76 L 8.33 4.51 Q 9.35 6.38 7.23 6.38 L -7.23 6.38 Q -9.35 6.38 -8.33 4.51 Z" fill="#ff6b5b" stroke="#24122e" stroke-width="3.5" stroke-linejoin="round"/></g><line x1="30.47" y1="-27.43" x2="52.76" y2="-47.51" stroke="#24122e" stroke-width="12" stroke-linecap="round"/><line x1="30.47" y1="-27.43" x2="52.76" y2="-47.51" stroke="#4fcf9d" stroke-width="5" stroke-linecap="round"/><g transform="translate(52.76 -47.51) rotate(48)"><path d="M -8.93 1.7 A 8.93 8.93 0 1 1 8.93 1.7 L 3.83 1.7 A 3.83 3.83 0 1 0 -3.82 1.7 Z" fill="#4cc3ff" stroke="#24122e" stroke-width="3.5" stroke-linejoin="round"/></g></g><path d="M -13.31 -38.08 Q 0 -45 13.31 -38.08 L 29.99 -29.42 Q 43.3 -22.5 43.3 -7.5 L 43.3 7.5 Q 43.3 22.5 29.99 29.42 L 13.31 38.08 Q 0 45 -13.31 38.08 L -29.99 29.42 Q -43.3 22.5 -43.3 7.5 L -43.3 -7.5 Q -43.3 -22.5 -29.99 -29.42 Z" fill="#8cf2c7" stroke="#24122e" stroke-width="4.02" stroke-linejoin="round"/><clipPath id="lybFoot"><path d="M -13.31 -38.08 Q 0 -45 13.31 -38.08 L 29.99 -29.42 Q 43.3 -22.5 43.3 -7.5 L 43.3 7.5 Q 43.3 22.5 29.99 29.42 L 13.31 38.08 Q 0 45 -13.31 38.08 L -29.99 29.42 Q -43.3 22.5 -43.3 7.5 L -43.3 -7.5 Q -43.3 -22.5 -29.99 -29.42 Z"/></clipPath><g clip-path="url(#lybFoot)"><path d="M -43.3 -22.5 L 0 -95 L 43.3 -22.5 L 12.5 -13 L -12.5 -13 Z" fill="#d2fbe9" opacity="0.75"/><path d="M 93.3 -22.5 L 43.3 22.5 L 0 95 L 5 27.5 Z" fill="#4fcf9d" opacity="0.55"/></g><path d="M -13.31 -38.08 Q 0 -45 13.31 -38.08 L 29.99 -29.42 Q 43.3 -22.5 43.3 -7.5 L 43.3 7.5 Q 43.3 22.5 29.99 29.42 L 13.31 38.08 Q 0 45 -13.31 38.08 L -29.99 29.42 Q -43.3 22.5 -43.3 7.5 L -43.3 -7.5 Q -43.3 -22.5 -29.99 -29.42 Z" fill="none" stroke="#24122e" stroke-width="4.02" stroke-linejoin="round"/><ellipse cx="-22.5" cy="-25" rx="6.5" ry="3.5" transform="rotate(-35 -22.5 -25)" fill="#fff" opacity="0.9"/><g class="ly-face"><g class="ly-eye"><ellipse cx="-15" cy="4" rx="10" ry="13" fill="#ffffff" stroke="#24122e" stroke-width="2.75"/><g class="ly-pupil" data-rx="4.5" data-ry="5.2"><circle cx="-15" cy="4" r="5.5" fill="#24122e"/><circle cx="-16.92" cy="1.8" r="1.92" fill="#fff"/></g></g><g class="ly-eye"><ellipse cx="15" cy="4" rx="10" ry="13" fill="#ffffff" stroke="#24122e" stroke-width="2.75"/><g class="ly-pupil" data-rx="4.5" data-ry="5.2"><circle cx="15" cy="4" r="5.5" fill="#24122e"/><circle cx="13.08" cy="1.8" r="1.92" fill="#fff"/></g></g><ellipse cx="-27.5" cy="18" rx="5.5" ry="3" fill="#ff8a7a" opacity="0.55"/><ellipse cx="27.5" cy="18" rx="5.5" ry="3" fill="#ff8a7a" opacity="0.55"/><path d="M -5 21.5 Q 0 27 5 21.5" fill="none" stroke="#24122e" stroke-width="2.75" stroke-linecap="round"/></g><g class="ly-legs-front"><path d="M -12 64 Q -23 67 -14 79" fill="none" stroke="#24122e" stroke-width="14.5" stroke-linecap="round"/><path d="M -12 64 Q -23 67 -14 79" fill="none" stroke="#4fcf9d" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="-16" cy="79" rx="8" ry="5" fill="#ffd23f" stroke="#24122e" stroke-width="2.98"/><path d="M 12 64 Q 23 67 14 79" fill="none" stroke="#24122e" stroke-width="14.5" stroke-linecap="round"/><path d="M 12 64 Q 23 67 14 79" fill="none" stroke="#4fcf9d" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="16" cy="79" rx="8" ry="5" fill="#ffd23f" stroke="#24122e" stroke-width="2.98"/></g></g></svg>Lysogenic</p>
   <p>A single-player adventure in development. Kid- and teen-friendly: curious, a bit mischievous, never gory.</p>
   <p class="footer-meta">© 2026 Lysogenic</p>
 </footer>

@@ -13,19 +13,31 @@
   .top, .bottom { display: flex; justify-content: space-between; align-items: center; font: 400 20px/1 var(--f-mono); color: var(--cream-3); }
   .bottom b { color: var(--mint); font-weight: 500; }
   .viewfinder { inset: 24px; }
+  #og-lyso { position: absolute; z-index: 2; right: 70px; top: 92px; width: 330px; height: auto; overflow: visible; }
+  .og-shadow { position: absolute; z-index: 1; right: 110px; top: 470px; width: 250px; height: 30px; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .6), transparent); }
+  .card .wordmark { font-size: 168px; }
 </style>
 </head>
 <body>
 <canvas id="field"></canvas>
 <div class="viewfinder"><i></i><i></i><i></i><i></i></div>
+<span class="og-shadow"></span>
+<svg id="og-lyso"></svg>
 <div class="card">
   <div class="top"><span>Sample: host blood, ×400</span><span class="scalebar"><i></i><span>10 µm</span></span></div>
   <div>
     <h1 class="wordmark">Lysogenic</h1>
-    <p class="lede">You are a germ. The body doesn't know you're there yet.</p>
+    <p class="lede">Meet Lyso. You are the germ, and the body doesn't know you're there yet.</p>
   </div>
   <div class="bottom"><span>A 3D adventure inside a living body</span><b>lysogenic.vercel.app</b></div>
 </div>
+<script src="../js/mascot.js"></script>
 <script src="../js/field.js"></script>
+<script>
+  // big Lyso on the right of the card
+  const svg = document.getElementById("og-lyso");
+  svg.setAttribute("viewBox", Lyso.VIEW.crawl);
+  svg.innerHTML = Lyso.svg({ R: 50, mode: "crawl", mood: "happy", rot: 6 });
+</script>
 </body>
 </html>

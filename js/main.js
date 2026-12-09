@@ -195,6 +195,89 @@ const ORGANS = [
   }
   $("#progress-label").textContent = `${PROGRESS.built} of ${PROGRESS.total} build phases done, phase ${PROGRESS.current} under way`;
 
+  /* ---------- Lyso, the mascot ---------- */
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const heroSvg = $("#hero-lyso"), meetSvg = $("#meet-lyso");
+  const lysos = [];
+  let heroLyso = null, meetLyso = null;
+  if (window.Lyso && heroSvg) {
+    heroLyso = Lyso.mount(heroSvg, { mood: "happy", mode: "crawl" });
+    lysos.push(heroLyso);
+    const HERO_MOODS = ["happy", "determined", "sneaky", "dizzy", "happy"];
+    let heroIdx = 0, lastPoke = 0, idleTimer = 0;
+    const describe = (m) => heroSvg.setAttribute("aria-label", `Lyso, the germ you play, looking ${Lyso.MOODS[m].label.toLowerCase()}`);
+    // tap: hop, change face, burst a few copies
+    $(".hero-lyso").addEventListener("click", () => {
+      heroIdx = (heroIdx + 1) % HERO_MOODS.length;
+      heroLyso.setMood(HERO_MOODS[heroIdx]); describe(HERO_MOODS[heroIdx]);
+      heroLyso.hop();
+      lastPoke = Date.now();
+      if (window.LysoField) { const r = heroSvg.getBoundingClientRect(); LysoField.swarm(r.left + r.width / 2, r.top + r.height * 0.35, 8); }
+    });
+    // it reacts to the game in the background: scared when the immune alert is high,
+    // pleased when a cell is infected, asleep when nobody has moved for a while
+    if (window.LysoField) {
+      LysoField.on("alert", (a) => {
+        if (Date.now() - lastPoke < 2500) return;
+        if (a > 0.6 && heroLyso.mood !== "scared") { heroLyso.setMood("scared"); describe("scared"); }
+        else if (a < 0.35 && heroLyso.mood === "scared") { heroLyso.setMood("happy"); describe("happy"); }
+      });
+      LysoField.on("infect", (n) => { if (n > 0 && heroLyso.mood !== "scared") heroLyso.hop(); });
+    }
+    const wake = () => {
+      clearTimeout(idleTimer);
+      if (heroLyso.mood === "sleepy") { heroLyso.setMood("happy"); describe("happy"); }
+      idleTimer = setTimeout(() => { if (window.scrollY < window.innerHeight) { heroLyso.setMood("sleepy"); describe("sleepy"); } }, 14000);
+    };
+    ["pointermove", "keydown", "scroll", "touchstart"].forEach((ev) => window.addEventListener(ev, wake, { passive: true }));
+    wake();
+  }
+
+  if (window.Lyso && meetSvg) {
+    meetLyso = Lyso.mount(meetSvg, { mood: "happy", mode: "crawl" });
+    lysos.push(meetLyso);
+    const moodsEl = $("#moods"), momentEl = $("#meet-moment");
+    const keys = Object.keys(Lyso.MOODS);
+    keys.forEach((m, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "mood";
+      b.dataset.mood = m;
+      b.setAttribute("aria-pressed", String(i === 0));
+      b.innerHTML = `<svg viewBox="-58 -66 116 96" aria-hidden="true">${Lyso.svg({ R: 46, mode: "tuck", mood: m, retract: true })}</svg><span class="mood-name">${Lyso.MOODS[m].label}</span><span class="mood-when">${Lyso.MOODS[m].moment}</span>`;
+      moodsEl.appendChild(b);
+    });
+    const setMeetMood = (m) => {
+      meetLyso.setMood(m);
+      $$(".mood", moodsEl).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mood === m)));
+      momentEl.textContent = Lyso.MOODS[m].moment;
+      meetSvg.setAttribute("aria-label", `Lyso looking ${Lyso.MOODS[m].label.toLowerCase()}`);
+    };
+    moodsEl.addEventListener("click", (e) => {
+      const b = e.target.closest(".mood");
+      if (b) setMeetMood(b.dataset.mood);
+    });
+    $("#meet-hit").addEventListener("click", () => {
+      setMeetMood(keys[(keys.indexOf(meetLyso.mood) + 1) % keys.length]);
+      meetLyso.hop();
+    });
+    $$(".poses .seg").forEach((b) => b.addEventListener("click", () => {
+      meetLyso.setPose(b.dataset.pose);
+      $$(".poses .seg").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      if (hasGsap && !reduce) gsap.fromTo(meetSvg, { scale: 0.88 }, { scale: 1, duration: 0.7, ease: "elastic.out(1.1, 0.4)", transformOrigin: "50% 80%" });
+    }));
+  }
+
+  // the eyes follow the cursor (or the last tap)
+  if (lysos.length) {
+    let px = window.innerWidth / 2, py = window.innerHeight / 2, raf = 0;
+    const look = () => { raf = 0; lysos.forEach((l) => l.lookAt(px, py)); };
+    window.addEventListener(fine ? "pointermove" : "pointerdown", (e) => {
+      px = e.clientX; py = e.clientY;
+      if (!raf) raf = requestAnimationFrame(look);
+    }, { passive: true });
+  }
+
   // the playful layer (smooth scroll, specimens, tilt, jelly buttons) once the page is built
   if (window.LysoFun) LysoFun.setup();
 
@@ -219,7 +302,7 @@ const ORGANS = [
   let choice = "hide";
   function setChoice(next, instant) {
     choice = next;
-    $$(".seg").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.choice === next)));
+    $$(".mech-choice .seg").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.choice === next)));
     note.innerHTML = NOTES[next];
     choiceSvg.classList.toggle("is-hidden", next === "hide");
     choiceSvg.setAttribute("aria-label", next === "hide"
@@ -250,28 +333,23 @@ const ORGANS = [
         }, "<0.05");
     }
   }
-  $$(".seg").forEach((b) => b.addEventListener("click", () => { if (b.dataset.choice !== choice) setChoice(b.dataset.choice); }));
+  $$(".mech-choice .seg").forEach((b) => b.addEventListener("click", () => { if (b.dataset.choice !== choice) setChoice(b.dataset.choice); }));
   setChoice("hide", true);
 
   /* ---------- the body learns you ---------- */
-  const spikesG = $("#spikes"), abG = $("#antibodies"), learnNote = $("#learn-note");
+  const germG = $("#germ"), abG = $("#antibodies"), learnNote = $("#learn-note");
+  // Lyso's spike tips: the same four shapes as the game's receptor locks
   const SHAPES = [
-    { name: "round", d: "M0-7a7 7 0 1 1 0 14A7 7 0 1 1 0-7Z" },
-    { name: "triangle", d: "M0-8 7.5 6h-15Z" },
-    { name: "square", d: "M-6.5-6.5h13v13h-13Z" },
-    { name: "crescent", d: "M-7-4a8 8 0 0 0 14 0a6 6 0 0 1-14 0Z" },
+    { name: "round", tip: "knob" },
+    { name: "triangle", tip: "barb" },
+    { name: "square", tip: "key" },
+    { name: "crescent", tip: "hook" },
   ];
   let shapeIdx = 0;
-  const SPIKES = 6;
-  function drawSpikes() {
-    spikesG.replaceChildren();
-    for (let i = 0; i < SPIKES; i++) {
-      const a = (i / SPIKES) * 360;
-      const g = svgEl("g", { transform: `rotate(${a})` });
-      g.appendChild(svgEl("line", { class: "spike-stem", x1: 0, y1: -30, x2: 0, y2: -52 }));
-      g.appendChild(svgEl("path", { class: "spike-tip", d: SHAPES[shapeIdx].d, transform: "translate(0 -58)" }));
-      spikesG.appendChild(g);
-    }
+  function drawSpikes(mood = "determined") {
+    if (!window.Lyso) return;
+    const k = SHAPES[shapeIdx].tip;
+    germG.innerHTML = Lyso.svg({ R: 40, y: -4, mode: "tuck", mood, spikes: [k, k, k] });
   }
   drawSpikes();
   const AB = 8;
@@ -294,12 +372,12 @@ const ORGANS = [
     closeIn && closeIn.kill();
     closeIn = gsap.to(abs, {
       r: 92, duration: reduce ? 0.01 : 7, ease: "power1.inOut", stagger: { each: 0.25, from: "random" }, onUpdate: placeAb,
-      onComplete: () => { learnNote.textContent = `Spike: ${SHAPES[shapeIdx].name}. Antibodies locked on. Mutate.`; },
+      onComplete: () => { learnNote.textContent = `Spike: ${SHAPES[shapeIdx].name}. Antibodies locked on. Mutate.`; drawSpikes("scared"); },
     });
   }
   $("#mutate").addEventListener("click", () => {
     shapeIdx = (shapeIdx + 1) % SHAPES.length;
-    drawSpikes();
+    drawSpikes("sneaky");
     learnNote.textContent = `Spike: ${SHAPES[shapeIdx].name}. Antibodies lost track of you.`;
     if (!hasGsap) return;
     closeIn && closeIn.kill();
@@ -309,6 +387,7 @@ const ORGANS = [
       duration: reduce ? 0.01 : 0.8, ease: "power3.out", onUpdate: placeAb,
       onComplete: () => {
         learnNote.textContent = `Spike: ${SHAPES[shapeIdx].name}. Antibodies closing in.`;
+        drawSpikes("determined");
         startCloseIn();
       },
     });
