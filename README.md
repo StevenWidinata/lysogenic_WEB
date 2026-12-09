@@ -33,5 +33,6 @@ Then open http://localhost:5180.
 - `styles.css`: all styles
 - `js/field.js`: the animated bloodstream behind the page. Grey cells turn mint when the germ gets close, and moving fast raises the immune alert.
 - `js/main.js`: download links, the hide/burst and mutate demos, and the scroll animations
-- `vendor/gsap-3.15.1/`: GSAP, ScrollTrigger and SplitText, pinned
+- `js/fun.js`: smooth scrolling (Lenis), the 3D specimens that pop in, card tilt, jelly buttons, cell division between sections, the progress rail and swarm bursts
+- `vendor/`: GSAP 3.15.1 (with ScrollTrigger and SplitText) and Lenis 1.3.30, pinned
 - `vercel.json`: security headers and caching
