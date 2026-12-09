@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lysogenic: you are the germ</title>
+<meta name="description" content="Lysogenic is a 3D exploration adventure where you play a germ inside a living body. Slip into cells, hide or burst, and spread from organ to organ before the body learns your shape.">
+<meta name="theme-color" content="#1a0a14">
+<meta property="og:title" content="Lysogenic: you are the germ">
+<meta property="og:description" content="A 3D exploration adventure inside a living body. Hide in cells or burst them, sneak past immune cells, and spread from organ to organ.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,0..100,0..1&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/vendor/gsap-3.15.1/gsap.min.js" defer></script>
+<script src="/vendor/gsap-3.15.1/ScrollTrigger.min.js" defer></script>
+<script src="/vendor/gsap-3.15.1/SplitText.min.js" defer></script>
+<script src="/js/field.js" defer></script>
+<script src="/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#download">Skip to downloads</a>
+
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Lysogenic, back to top">
+    <svg class="brand-mark" viewBox="-16 -16 32 32" aria-hidden="true">
+      <path d="M0-9.5 8.2-4.75v9.5L0 9.5-8.2 4.75v-9.5Z" />
+      <path d="M0-9.5V-14M8.2 4.75l3.9 2.25M-8.2 4.75-12.1 7" />
+      <circle cx="0" cy="-14.5" r="1.9" />
+      <circle cx="12.5" cy="7.25" r="1.9" />
+      <circle cx="-12.5" cy="7.25" r="1.9" />
+    </svg>
+    <span>Lysogenic</span>
+  </a>
+  <nav aria-label="Main">
+    <a class="nav-link" href="#play">How it plays</a>
+    <a class="nav-link" href="#body">The body</a>
+    <a class="nav-cta" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <div class="hud hud-top" aria-hidden="true">
+      <p><span class="k">Sample</span> <span class="v" data-scramble>Host blood, left arm</span></p>
+      <p><span class="k">Lens</span> <span class="v" data-scramble>×400, live</span></p>
+    </div>
+
+    <div class="hero-copy">
+      <h1 id="hero-title" class="wordmark">Lysogenic</h1>
+      <p class="lede">You are a germ. The body you've landed in is huge, alive, and doesn't know you're there yet.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#download">Get the game</a>
+        <a class="btn-text" href="#play">See how it plays</a>
+      </div>
+    </div>
+
+    <div class="hud hud-game" aria-hidden="true">
+      <div class="readout">
+        <span class="k">Cells infected</span>
+        <span class="v num"><b id="infected">0</b> / <span id="hosts">0</span></span>
+      </div>
+      <div class="readout">
+        <span class="k">Immune alert</span>
+        <span class="meter" id="alert"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <p class="hint" id="hint">Steer near a grey cell to slip inside</p>
+    </div>
+
+    <div class="scalebar hero-scale" aria-hidden="true"><i></i><span>10 µm</span></div>
+  </section>
+
+  <section class="play" id="play" aria-labelledby="play-title">
+    <div class="play-intro">
+      <h2 class="section-title" id="play-title">How it plays</h2>
+      <p class="reveal-text">The lungs breathe, the heart beats, the stomach floods with acid at mealtimes. Every level moves with that rhythm, and so do you.</p>
+    </div>
+
+    <article class="mech mech-rhythm">
+      <div class="mech-copy">
+        <h3>The body moves</h3>
+        <p>Gaps open on an inhale and close on the exhale. Heart valves swing open on the beat. The heartbeat is the game's clock and its music, so you feel the rhythm before you understand it.</p>
+      </div>
+      <figure class="mech-visual rhythm-visual" aria-hidden="true">
+        <svg class="alveoli" viewBox="0 0 400 220">
+          <g class="sacs">
+            <circle cx="120" cy="104" r="46" />
+            <circle cx="196" cy="84" r="38" />
+            <circle cx="262" cy="118" r="42" />
+            <circle cx="178" cy="158" r="34" />
+            <circle cx="320" cy="72" r="26" />
+            <circle cx="70" cy="160" r="24" />
+          </g>
+        </svg>
+        <svg class="ecg" viewBox="0 0 800 120" preserveAspectRatio="none">
+          <path class="ecg-base" d="M0 70H800" />
+          <path class="ecg-line" d="M0 70H120l14-10 12 10h18l10 22 14-84 14 76 10-14h96l14-10 12 10h18l10 22 14-84 14 76 10-14h96l14-10 12 10h18l10 22 14-84 14 76 10-14H800" />
+        </svg>
+        <figcaption class="scalebar"><i></i><span>Heart rate <b class="num" id="bpm">72</b> bpm</span></figcaption>
+      </figure>
+    </article>
+
+    <article class="mech mech-choice">
+      <div class="mech-copy">
+        <h3>Every infection is a choice</h3>
+        <p>Once you're inside a cell, you decide what happens to it. One choice is quiet and slow. The other is fast, and everyone hears it.</p>
+        <div class="segmented" role="group" aria-label="Choose what to do with the cell">
+          <button type="button" class="seg" data-choice="hide" aria-pressed="true">Hide</button>
+          <button type="button" class="seg" data-choice="burst" aria-pressed="false">Burst</button>
+        </div>
+        <p class="choice-note" id="choice-note" aria-live="polite"><strong>The lysogenic cycle.</strong> Your DNA sleeps inside the cell, safe and silent. You spread slowly. It's where the game gets its name.</p>
+      </div>
+      <figure class="mech-visual choice-visual">
+        <svg id="choice-svg" viewBox="-200 -200 400 400" role="img" aria-label="A host cell with the germ's DNA inside it">
+          <g id="copies"></g>
+          <g id="host">
+            <path class="host-membrane" d="M0-130C58-128 112-92 126-38 140 18 116 82 64 112 12 140-58 136-100 98-138 62-142 0-122-52-102-102-56-131 0-130Z" />
+            <path class="host-inner" d="M0-120C52-118 102-86 116-36 128 16 106 76 58 104 10 128-54 124-92 90-126 58-130 0-112-48-94-94-52-121 0-120Z" />
+            <path class="host-er" d="M-84-30c10-14 24-14 34 0s24 14 34 0M-78 52c12-10 24-10 34 0s22 10 32 0M40 64c8-12 20-12 28 0" />
+            <ellipse class="host-mito" cx="62" cy="-48" rx="22" ry="11" transform="rotate(-24 62 -48)" />
+            <ellipse class="host-mito" cx="-54" cy="78" rx="18" ry="9" transform="rotate(18 -54 78)" />
+            <ellipse class="host-mito" cx="76" cy="26" rx="14" ry="8" transform="rotate(70 76 26)" />
+            <circle class="host-nucleus" r="44" />
+            <path class="host-dna" d="M-30 0c6-14 14-14 20 0s14 14 20 0 14-14 20 0" />
+          </g>
+        </svg>
+      </figure>
+    </article>
+
+    <article class="mech mech-learn">
+      <div class="mech-copy">
+        <h3>The body learns you</h3>
+        <p>Antibodies are made to fit the spike you're using. Keep the same one too long and the whole body hunts it. Mutate, and they lose track of you for a while.</p>
+        <button type="button" class="btn btn-ghost" id="mutate">Mutate your spike</button>
+        <p class="learn-note num" id="learn-note" aria-live="polite">Spike: round. Antibodies closing in.</p>
+      </div>
+      <figure class="mech-visual learn-visual" aria-hidden="true">
+        <svg id="learn-svg" viewBox="-200 -200 400 400">
+          <g id="antibodies"></g>
+          <g id="germ">
+            <g id="spikes"></g>
+            <path class="germ-body" d="M0-34 29.4-17v34L0 34-29.4 17v-34Z" />
+            <circle class="germ-eye" cx="-9" cy="-2" r="4" />
+            <circle class="germ-eye" cx="9" cy="-2" r="4" />
+          </g>
+        </svg>
+      </figure>
+    </article>
+  </section>
+
+  <section class="organs" id="body" aria-labelledby="body-title">
+    <div class="organs-pin">
+      <div class="organs-head">
+        <h2 class="section-title" id="body-title">Seven organs, one bloodstream</h2>
+        <p>The bloodstream is the hub that joins them all. Each organ has its own rules, its own boss and its own way to get in.</p>
+      </div>
+      <div class="track-wrap">
+        <ul class="track" id="track"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download" aria-labelledby="download-title">
+    <div class="dl-head">
+      <h2 class="section-title" id="download-title">Download Lysogenic</h2>
+      <p>The game is still being built. It comes to the browser first, then to desktop and phones. The buttons below light up as each version is released.</p>
+      <div class="progress">
+        <div class="segments" id="segments" aria-hidden="true"></div>
+        <p class="progress-label num" id="progress-label"></p>
+      </div>
+    </div>
+
+    <ul class="platforms" id="platforms"></ul>
+
+    <p class="follow">Want to watch it come together? The whole build is open on <a href="https://github.com/StevenWidinata/Lysogenic" rel="noopener">GitHub</a>.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer-brand">Lysogenic</p>
+  <p>A single-player adventure in development. Kid- and teen-friendly: curious, a bit mischievous, never gory.</p>
+  <p class="footer-meta">© 2026 Lysogenic</p>
+</footer>
+</body>
+</html>

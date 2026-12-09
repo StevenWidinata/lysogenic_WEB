@@ -1,0 +1,15 @@
+# env and secrets
+.env*
+!.env.example
+*.pem
+*.key
+
+# deps and build output
+node_modules/
+dist/
+.vercel/
+
+# local screenshots and tooling
+shots/
+.DS_Store
+Thumbs.db
