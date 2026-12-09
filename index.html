@@ -38,17 +38,23 @@
 </script>
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/lenis-1.3.30/lenis.css">
 <link rel="stylesheet" href="/styles.css">
 <script src="/vendor/gsap-3.15.1/gsap.min.js" defer></script>
 <script src="/vendor/gsap-3.15.1/ScrollTrigger.min.js" defer></script>
 <script src="/vendor/gsap-3.15.1/SplitText.min.js" defer></script>
+<script src="/vendor/lenis-1.3.30/lenis.min.js" defer></script>
 <script src="/js/field.js" defer></script>
+<script src="/js/fun.js" defer></script>
 <script src="/js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#download">Skip to downloads</a>
 
 <canvas id="field" aria-hidden="true"></canvas>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b" /><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" /></filter>
+</svg>
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Lysogenic, back to top">
@@ -67,6 +73,15 @@
     <a class="nav-cta" href="#download">Download</a>
   </nav>
 </header>
+
+<nav class="rail" id="rail" aria-label="Page sections">
+  <span class="rail-line" aria-hidden="true"><span class="rail-fill" id="rail-fill"></span></span>
+  <a class="rail-node" href="#top" data-target="#top"><span class="rail-label">Top</span></a>
+  <a class="rail-node" href="#play" data-target="#play"><span class="rail-label">How it plays</span></a>
+  <a class="rail-node" href="#body" data-target="#body"><span class="rail-label">The body</span></a>
+  <a class="rail-node" href="#download" data-target="#download"><span class="rail-label">Download</span></a>
+  <span class="rail-germ" id="rail-germ" aria-hidden="true"></span>
+</nav>
 
 <main id="top">
 
@@ -103,6 +118,8 @@
   </section>
 
   <section class="play" id="play" aria-labelledby="play-title">
+    <span class="specimen sp-germ" data-type="germ" data-depth="1.2" aria-hidden="true"></span>
+    <span class="specimen sp-rbc-a" data-type="rbc" data-depth="0.6" aria-hidden="true"></span>
     <div class="play-intro">
       <h2 class="section-title" id="play-title">How it plays</h2>
       <p class="reveal-text">The lungs breathe, the heart beats, the stomach floods with acid at mealtimes. Every level moves with that rhythm, and so do you.</p>
@@ -113,7 +130,7 @@
         <h3>The body moves</h3>
         <p>Gaps open on an inhale and close on the exhale. Heart valves swing open on the beat. The heartbeat is the game's clock and its music, so you feel the rhythm before you understand it.</p>
       </div>
-      <figure class="mech-visual rhythm-visual" aria-hidden="true">
+      <div class="mech-stage"><figure class="mech-visual rhythm-visual" aria-hidden="true">
         <svg class="alveoli" viewBox="0 0 400 220">
           <g class="sacs">
             <circle cx="120" cy="104" r="46" />
@@ -129,9 +146,11 @@
           <path class="ecg-line" d="M0 70H120l14-10 12 10h18l10 22 14-84 14 76 10-14h96l14-10 12 10h18l10 22 14-84 14 76 10-14h96l14-10 12 10h18l10 22 14-84 14 76 10-14H800" />
         </svg>
         <figcaption class="scalebar"><i></i><span>Heart rate <b class="num" id="bpm">72</b> bpm</span></figcaption>
-      </figure>
+      </figure></div>
     </article>
 
+    <span class="specimen sp-antibody" data-type="antibody" data-depth="1" aria-hidden="true"></span>
+    <span class="specimen sp-infected" data-type="infected" data-depth="0.8" aria-hidden="true"></span>
     <article class="mech mech-choice">
       <div class="mech-copy">
         <h3>Every infection is a choice</h3>
@@ -142,7 +161,7 @@
         </div>
         <p class="choice-note" id="choice-note" aria-live="polite"><strong>The lysogenic cycle.</strong> Your DNA sleeps inside the cell, safe and silent. You spread slowly. It's where the game gets its name.</p>
       </div>
-      <figure class="mech-visual choice-visual">
+      <div class="mech-stage"><figure class="mech-visual choice-visual">
         <svg id="choice-svg" viewBox="-200 -200 400 400" role="img" aria-label="A host cell with the germ's DNA inside it">
           <g id="copies"></g>
           <g id="host">
@@ -156,9 +175,11 @@
             <path class="host-dna" d="M-30 0c6-14 14-14 20 0s14 14 20 0 14-14 20 0" />
           </g>
         </svg>
-      </figure>
+      </figure></div>
     </article>
 
+    <span class="specimen sp-neutro" data-type="neutrophil" data-depth="1.1" aria-hidden="true"></span>
+    <span class="specimen sp-dna" data-type="dna" data-depth="0.7" aria-hidden="true"></span>
     <article class="mech mech-learn">
       <div class="mech-copy">
         <h3>The body learns you</h3>
@@ -166,7 +187,7 @@
         <button type="button" class="btn btn-ghost" id="mutate">Mutate your spike</button>
         <p class="learn-note num" id="learn-note" aria-live="polite">Spike: round. Antibodies closing in.</p>
       </div>
-      <figure class="mech-visual learn-visual" aria-hidden="true">
+      <div class="mech-stage"><figure class="mech-visual learn-visual" aria-hidden="true">
         <svg id="learn-svg" viewBox="-200 -200 400 400">
           <g id="antibodies"></g>
           <g id="germ">
@@ -176,13 +197,23 @@
             <circle class="germ-eye" cx="9" cy="-2" r="4" />
           </g>
         </svg>
-      </figure>
+      </figure></div>
     </article>
   </section>
+
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="-300 -90 600 180">
+      <g class="div-goo div-outer"><circle class="div-a" r="56" /><circle class="div-b" r="56" /></g>
+      <g class="div-goo div-inner"><circle class="div-a" r="50" /><circle class="div-b" r="50" /></g>
+      <circle class="div-nuc div-a" r="16" /><circle class="div-nuc div-b" r="16" />
+    </svg>
+    <p class="divider-label">Cell division</p>
+  </div>
 
   <section class="organs" id="body" aria-labelledby="body-title">
     <div class="organs-pin">
       <div class="organs-head">
+        <span class="specimen sp-organs" data-type="infected" data-depth="0.5" aria-hidden="true"></span>
         <h2 class="section-title" id="body-title">Seven organs, one bloodstream</h2>
         <p>The bloodstream is the hub that joins them all. Each organ has its own rules, its own boss and its own way to get in.</p>
       </div>
@@ -192,7 +223,19 @@
     </div>
   </section>
 
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="-300 -90 600 180">
+      <g class="div-goo div-outer"><circle class="div-a" r="56" /><circle class="div-b" r="56" /></g>
+      <g class="div-goo div-inner"><circle class="div-a" r="50" /><circle class="div-b" r="50" /></g>
+      <circle class="div-nuc div-a" r="16" /><circle class="div-nuc div-b" r="16" />
+    </svg>
+    <p class="divider-label">One cell, two copies</p>
+  </div>
+
   <section class="download" id="download" aria-labelledby="download-title">
+    <span class="specimen sp-germ-b" data-type="germ" data-depth="1.3" aria-hidden="true"></span>
+    <span class="specimen sp-rbc-b" data-type="rbc" data-depth="0.9" aria-hidden="true"></span>
+    <span class="specimen sp-germ-c" data-type="germ" data-depth="0.7" aria-hidden="true"></span>
     <div class="dl-head">
       <h2 class="section-title" id="download-title">Download Lysogenic</h2>
       <p>The game is still being built. It comes to the browser first, then to desktop and phones. The buttons below light up as each version is released.</p>

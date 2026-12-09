@@ -20,7 +20,7 @@
   const TAU = Math.PI * 2;
 
   let W = 0, H = 0, DPR = 1;
-  let rbcs = [], hosts = [], immunes = [], specks = [], pops = [];
+  let rbcs = [], hosts = [], immunes = [], specks = [], pops = [], minis = [];
   let lastT = 0, running = true, time = 0;
   let lastScroll = window.scrollY;
   let alert = 0;
@@ -275,6 +275,17 @@
       wrapX(s, 4); wrapY(s, 4);
     }
 
+    // swarm copies (from a burst): fly out, slow down, wiggle, fade
+    for (const m of minis) {
+      m.t += dt;
+      m.vx *= 1 - dt * 1.4; m.vy *= 1 - dt * 1.4;
+      m.vy -= 14 * dt; // they drift upward like they're swimming off
+      m.x += (m.vx + Math.sin(m.t * 7 + m.phase) * 18) * dt;
+      m.y += m.vy * dt;
+      m.rot += m.spin * dt;
+    }
+    minis = minis.filter((m) => m.t < m.life);
+
     for (const p of pops) p.t += dt;
     pops = pops.filter((p) => p.t < 1.1);
 
@@ -404,6 +415,33 @@
     ctx.restore();
   }
 
+  function drawMinis() {
+    for (const m of minis) {
+      const a = Math.min(1, (m.life - m.t) / 0.6) * Math.min(1, m.t / 0.08);
+      ctx.save();
+      ctx.translate(m.x, m.y); ctx.rotate(m.rot); ctx.scale(m.s, m.s);
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = `rgb(${CREAM})`; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+      for (let i = 0; i < 3; i++) {
+        const ang = (i / 3) * TAU - Math.PI / 2;
+        ctx.beginPath(); ctx.moveTo(Math.cos(ang) * 8, Math.sin(ang) * 8); ctx.lineTo(Math.cos(ang) * 13, Math.sin(ang) * 13); ctx.stroke();
+        ctx.beginPath(); ctx.arc(Math.cos(ang) * 14.5, Math.sin(ang) * 14.5, 2.6, 0, TAU);
+        ctx.fillStyle = `rgb(${MINT})`; ctx.fill();
+      }
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * TAU + Math.PI / 6;
+        if (i === 0) ctx.moveTo(Math.cos(ang) * 9, Math.sin(ang) * 9); else ctx.lineTo(Math.cos(ang) * 9, Math.sin(ang) * 9);
+      }
+      ctx.closePath(); ctx.fillStyle = `rgb(${CREAM})`; ctx.fill();
+      ctx.fillStyle = "#1a0a14";
+      ctx.beginPath(); ctx.arc(-3, -1, 1.5, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(3, -1, 1.5, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
   function drawPops() {
     for (const p of pops) {
       const k = p.t / 1.1;
@@ -428,6 +466,7 @@
     for (const m of immunes) drawImmune(m);
     drawPops();
     drawGerm();
+    drawMinis();
     for (const c of rbcs) if (c.d >= 0.7) drawRbc(c);
   }
 
@@ -448,5 +487,15 @@
   window.LysoField = {
     on(name, fn) { listeners[name].push(fn); },
     get hostCount() { return hosts.length; },
+    // a lytic burst: n copies of the germ spray out from (x, y) in viewport pixels
+    swarm(x, y, n = 14, spread = Math.PI * 2, dir = -Math.PI / 2) {
+      if (reduceMQ.matches) n = Math.min(n, 6);
+      for (let i = 0; i < n; i++) {
+        const a = dir + (Math.random() - 0.5) * spread;
+        const sp = rand(220, 520) * (reduceMQ.matches ? 0.4 : 1);
+        minis.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0, life: rand(1.8, 2.8), rot: rand(0, TAU), spin: rand(-3, 3), s: rand(0.7, 1.15), phase: rand(0, TAU) });
+      }
+      if (minis.length > 160) minis.splice(0, minis.length - 160);
+    },
   };
 })();

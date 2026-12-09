@@ -149,7 +149,10 @@ const ORGANS = [
     copy.className = "organ-copy";
     copy.innerHTML = `<h3>${o.name}</h3><p>${o.text}</p><p class="status${o.built ? " is-built" : ""}">${o.built ? "Built, in grey box" : "Planned"}</p>`;
 
-    li.append(slide, copy);
+    const inner = document.createElement("div");
+    inner.className = "organ-inner";
+    inner.append(slide, copy);
+    li.appendChild(inner);
     track.appendChild(li);
   });
 
@@ -191,6 +194,9 @@ const ORGANS = [
     segs.appendChild(s);
   }
   $("#progress-label").textContent = `${PROGRESS.built} of ${PROGRESS.total} build phases done, phase ${PROGRESS.current} under way`;
+
+  // the playful layer (smooth scroll, specimens, tilt, jelly buttons) once the page is built
+  if (window.LysoFun) LysoFun.setup();
 
   /* ---------- hide or burst ---------- */
   const choiceSvg = $("#choice-svg"), host = $("#host"), copiesG = $("#copies"), note = $("#choice-note");
@@ -364,13 +370,13 @@ const ORGANS = [
     // aria "none": words stay as plain text, since aria-label is not allowed on a <p>
     const rt = new SplitText(".reveal-text", { type: "words", wordsClass: "word", aria: "none" });
     if (!reduce) {
-      gsap.to(rt.words, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ".reveal-text", start: "top 80%", end: "bottom 45%", scrub: true } });
+      gsap.to(rt.words, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ".reveal-text", start: "top 80%", end: "bottom 45%", scrub: 1 } });
     } else {
       gsap.set(rt.words, { opacity: 1 });
     }
 
     // the background dims once you leave the hero so reading stays easy
-    gsap.to("#field", { opacity: 0.5, ease: "none", scrollTrigger: { trigger: ".play", start: "top bottom", end: "top 30%", scrub: true } });
+    gsap.to("#field", { opacity: 0.62, ease: "none", scrollTrigger: { trigger: ".play", start: "top bottom", end: "top 30%", scrub: true } });
 
     // heartbeat trace draws itself as you scroll; the lungs breathe while visible
     const ecg = $(".ecg-line");
@@ -401,6 +407,7 @@ const ORGANS = [
         x: () => -distance(), ease: "none",
         scrollTrigger: { trigger: ".organs", pin: ".organs-pin", start: "top top", end: () => "+=" + distance(), scrub: 0.8, invalidateOnRefresh: true },
       });
+      if (window.LysoFun) LysoFun.organs(tween);
       $$(".slide svg", track).forEach((s) => {
         gsap.fromTo(s, { rotation: -25 }, { rotation: 25, ease: "none", scrollTrigger: { trigger: s, containerAnimation: tween, start: "left right", end: "right left", scrub: true } });
       });
@@ -411,6 +418,8 @@ const ORGANS = [
       gsap.from("#segments i.done, #segments i.now", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.5, ease: "power3.out", stagger: 0.04, scrollTrigger: { trigger: ".progress", start: "top 85%", once: true } });
     }
 
+    if (window.LysoFun) LysoFun.scroll();
+    ScrollTrigger.sort();
     ScrollTrigger.refresh();
   };
 
